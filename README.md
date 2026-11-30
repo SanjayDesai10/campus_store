@@ -46,3 +46,85 @@ Main file: `src/app/(tabs)/index.tsx` (moved from `src/app/index.tsx` in Assignm
 - Reusable `ProductCard` with typed props and an `onAdd` callback
 - The category screen uses `filter` to show only its own products
 - ADD shows an alert with the product name (there is no cart)
+
+### Assignment 5: FlatList catalog
+
+- Two-column `FlatList` with `renderItem`, `keyExtractor` and `numColumns`
+- Category title and product count in `ListHeaderComponent`
+- `ListEmptyComponent` for a valid category with no products
+- A separate "Category not found" view for an unknown id
+
+## Navigation flow
+
+```text
+Root Stack
+├── (tabs)
+│   ├── Home (/)
+│   └── Explore (/explore)
+└── category/[id] (/category/snacks)
+
+Home -> tap a category -> category screen -> Back -> Home
+```
+
+## Folder tree
+
+```text
+src/
+  app/
+    _layout.tsx
+    (tabs)/
+      _layout.tsx
+      index.tsx
+      explore.tsx
+    category/
+      [id].tsx
+  components/
+    CategoryCard.tsx
+    ProductCard.tsx
+  data/
+    categories.ts
+    products.ts
+```
+
+Other files in `src` come from the Expo starter template.
+
+## TypeScript models
+
+```ts
+type Category = {
+  id: string;
+  name: string;
+  image: string;
+};
+
+type Product = {
+  id: string;
+  categoryId: string; // matches Category.id
+  name: string;
+  price: number; // the UI adds the rupee sign
+  quantity: string; // pack size
+  image: string;
+};
+```
+
+## Test scenarios
+
+| Scenario | Expected result |
+|---|---|
+| Type "pen" in search | Clear button and "Searching for: pen" appear |
+| Type only spaces | Clear button appears, preview does not |
+| Tap clear | Input empties, clear button and preview disappear |
+| Tap each category | Correct title, count and products open |
+| Go back | Home returns with the search text kept |
+| Switch tabs | Home and Explore both open |
+| Tap ADD | Alert names that product |
+| Open a category with no products (add a temporary test category) | "No products here yet" |
+| Open `/category/999` | "Category not found" |
+
+## Screenshots
+
+Captured from the web preview at 390px wide. The empty category was a temporary test category that is not in the final data.
+
+| Product list | Empty category | Unknown category |
+|---|---|---|
+| ![Product list](docs/screenshots/product-list.png) | ![Empty category](docs/screenshots/empty-category.png) | ![Category not found](docs/screenshots/category-not-found.png) |

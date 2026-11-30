@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '@/components/ProductCard';
@@ -20,17 +20,34 @@ export default function CategoryScreen() {
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
 
       {category ? (
-        <ScrollView contentContainerStyle={styles.scrollContent}>
-          <Text style={styles.heading}>{category.name}</Text>
-
-          <View style={styles.productGrid}>
-            {categoryProducts.map((product) => (
-              <View key={product.id} style={styles.productCell}>
-                <ProductCard product={product} onAdd={handleAdd} />
-              </View>
-            ))}
-          </View>
-        </ScrollView>
+        <FlatList
+          data={categoryProducts}
+          renderItem={({ item }) => (
+            <View style={styles.productCell}>
+              <ProductCard product={item} onAdd={handleAdd} />
+            </View>
+          )}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          columnWrapperStyle={styles.productRow}
+          contentContainerStyle={styles.listContent}
+          ListHeaderComponent={
+            <View style={styles.listHeader}>
+              <Text style={styles.heading}>{category.name}</Text>
+              <Text style={styles.count}>
+                {categoryProducts.length} {categoryProducts.length === 1 ? 'product' : 'products'}
+              </Text>
+            </View>
+          }
+          ListEmptyComponent={
+            <View style={styles.emptyState}>
+              <Text style={styles.emptyTitle}>No products here yet</Text>
+              <Text style={styles.message}>
+                {category.name} has no products right now. Please check back later.
+              </Text>
+            </View>
+          }
+        />
       ) : (
         <View style={styles.content}>
           <Text style={styles.title}>Category not found</Text>
@@ -48,25 +65,41 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#FFFFFF',
   },
-  scrollContent: {
+  listContent: {
     paddingHorizontal: 16,
     paddingTop: 20,
     paddingBottom: 24,
+  },
+  listHeader: {
+    marginBottom: 16,
   },
   heading: {
     fontSize: 24,
     fontWeight: 'bold',
     color: '#123D2B',
-    marginBottom: 16,
   },
-  productGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+  count: {
+    fontSize: 15,
+    color: '#465A50',
+    marginTop: 4,
+  },
+  productRow: {
     justifyContent: 'space-between',
-    rowGap: 14,
+    marginBottom: 14,
   },
   productCell: {
     width: '48%',
+  },
+  emptyState: {
+    alignItems: 'center',
+    paddingVertical: 48,
+    paddingHorizontal: 16,
+  },
+  emptyTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#123D2B',
+    textAlign: 'center',
   },
   content: {
     flex: 1,
