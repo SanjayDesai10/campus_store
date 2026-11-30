@@ -38,3 +38,11 @@ Main file: `src/app/(tabs)/index.tsx` (moved from `src/app/index.tsx` in Assignm
 - Home opens it with `router.push` and passes the category id
 - The screen finds the category by id and sets the header title
 - An unknown id such as `/category/999` shows "Category not found"
+
+### Assignment 4: Products
+
+- Typed product data in `src/data/products.ts`: 15 products, 2 or 3 in each category
+- `product.categoryId` links each product to a `category.id`
+- Reusable `ProductCard` with typed props and an `onAdd` callback
+- The category screen uses `filter` to show only its own products
+- ADD shows an alert with the product name (there is no cart)
